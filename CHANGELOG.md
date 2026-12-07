@@ -1,5 +1,9 @@
 # Changelog — zanbug/laravel
 
+## 2.0.7
+
+- Optional request-log batching: `ZANBUG_REQUESTS_BUFFER=true` writes per-request logs to a local file and sends them in one POST (`ZANBUG_REQUESTS_BUFFER_SIZE`, `_SECONDS`, `_PATH`). Off by default.
+
 ## 2.0.4 — 2026-10-15
 
 - Core 2.0.4 ilə eyni versiya: manual auto-update ext-zip olmadan (tar.gz) işləyir və yanında qurulmuş adapteri də yeniləyir. Adapter kodu dəyişməyib.

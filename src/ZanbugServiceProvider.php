@@ -15,7 +15,7 @@ class ZanbugServiceProvider extends ServiceProvider
     private $resolvingAuthUser = false;
 
     /** Package version, reported in the SDK ping (keep in step with the core's Zanbug::VERSION). */
-    const VERSION = '2.0.4';
+    const VERSION = '2.0.7';
 
     /** @var array Keys to redact from request body/query/headers/cookies. */
     private $redactKeys = array('password', 'password_confirmation', 'token', 'secret', 'authorization', 'cookie', 'api_key');
@@ -104,6 +104,10 @@ class ZanbugServiceProvider extends ServiceProvider
             'enabled' => isset($cfg['enabled']) ? $cfg['enabled'] : true,
             'sample_rate' => isset($cfg['sample_rate']) ? $cfg['sample_rate'] : 1.0,
             'capture_requests' => isset($cfg['capture_requests']) ? $cfg['capture_requests'] : false,
+            'requests_buffer' => isset($cfg['requests_buffer']) ? $cfg['requests_buffer'] : false,
+            'requests_buffer_size' => isset($cfg['requests_buffer_size']) ? $cfg['requests_buffer_size'] : 100,
+            'requests_buffer_seconds' => isset($cfg['requests_buffer_seconds']) ? $cfg['requests_buffer_seconds'] : 30,
+            'requests_buffer_path' => isset($cfg['requests_buffer_path']) ? $cfg['requests_buffer_path'] : null,
             'capture_logs' => isset($cfg['capture_logs']) ? $cfg['capture_logs'] : false,
             'log_level' => isset($cfg['log_level']) && $cfg['log_level'] ? $cfg['log_level'] : 'error',
             'capture_queries' => isset($cfg['capture_queries']) ? $cfg['capture_queries'] : true,

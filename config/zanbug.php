@@ -26,6 +26,15 @@ return array(
     // Also push per-request performance logs to /api/ingest/requests.
     'capture_requests' => env('ZANBUG_CAPTURE_REQUESTS', env('BUGBAN_CAPTURE_REQUESTS', false)),
 
+    // Without buffering every request opens its own HTTPS connection to Zanbug
+    // (CPU + a busy PHP-FPM worker). With it rows are written to a local file and
+    // sent in one POST once `size` rows are collected or `seconds` have passed;
+    // the file is deleted after Zanbug accepts it.
+    'requests_buffer' => env('ZANBUG_REQUESTS_BUFFER', false),
+    'requests_buffer_size' => env('ZANBUG_REQUESTS_BUFFER_SIZE', 100),
+    'requests_buffer_seconds' => env('ZANBUG_REQUESTS_BUFFER_SECONDS', 30),
+    'requests_buffer_path' => env('ZANBUG_REQUESTS_BUFFER_PATH'),
+
     // Auto-forward log records (Log::error(), Log::critical(), caught-and-logged errors)
     // to Zanbug as handled events, so problems logged but never thrown aren't missed.
     // log_level is the minimum PSR level forwarded: debug|info|notice|warning|error|
